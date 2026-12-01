@@ -77,6 +77,7 @@ export function salePatches(values, form, id, record) {
     birdsLabel: formatNumber(birds),
     remainingLabel: formatMoney(total - paid),
     weightKg: values.weightKg,
+    weightLabel: formatNumber(num(values.weightKg), 1),
     pricePerKg: values.pricePerKg,
     notes: values.notes || "",
   };

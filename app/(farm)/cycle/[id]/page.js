@@ -39,8 +39,17 @@ export default async function CycleDetailPage({ params }) {
         <Line label="المبيعات" value={formatMoney(stats.salesTotal)} />
         <Line label="النتيجة" value={formatMoney(stats.result)} />
         <Line label="تكلفة الفرخة الموجودة" value={stats.costPerBird ? formatMoney(stats.costPerBird) : "—"} />
-        <Line label="تكلفة الكيلو" value={stats.costPerKg ? formatMoney(stats.costPerKg) : "سجّل الوزن"} />
+        <Line label="تكلفة الكيلو" value={stats.costPerKg ? formatMoney(stats.costPerKg) : "سجّل الوزن"} hint={stats.costPerKg ? "إجمالي التكلفة ÷ إجمالي وزن الدورة" : "سجّل متوسط الوزن في المتابعة عشان نحسب وزن الفراخ الموجودة"} />
         <Line label="نصيب العلف من التكلفة" value={`${formatNumber(stats.feedShare, 0)}%`} />
+      </Section>
+      <Section title="وزن الدورة">
+        <Line label="الوزن المباع" value={`${formatNumber(stats.soldWeight, 1)} كجم`} hint={`${formatNumber(stats.soldBirds)} فرخة اتباعت`} />
+        <Line label="متوسط سعر البيع للكيلو" value={stats.averageSellingPrice ? formatMoney(stats.averageSellingPrice) : "—"} />
+        {stats.current > 0 ? (
+          <Line label="وزن الفراخ الموجودة تقريبًا" value={stats.liveWeight ? `${formatNumber(stats.liveWeight, 1)} كجم` : "سجّل الوزن"} hint={stats.liveWeight ? `${formatNumber(stats.current)} فرخة × ${formatNumber(stats.avgWeight, 2)} كجم` : ""} />
+        ) : null}
+        <Line label="إجمالي وزن الدورة" value={stats.totalWeight ? `${formatNumber(stats.totalWeight, 1)} كجم` : "—"} />
+        <Line label="مكسب الكيلو" value={stats.profitPerKg !== null ? formatMoney(stats.profitPerKg) : "—"} hint={stats.profitPerKg !== null ? "متوسط سعر البيع − تكلفة الكيلو" : ""} />
       </Section>
       <Section title="لو بعت ولا استنيت">
         {estimate.ready ? (

@@ -14,7 +14,7 @@ export function SalesBoard({ rows: serverRows, customers, cycles = [], cycleId, 
   return (
     <>
       <DataTable
-        columns={["العميل", "الإجمالي", "التاريخ", "العدد", "المتبقي"]}
+        columns={["العميل", "الإجمالي", "التاريخ", "العدد", "الوزن كجم", "المتبقي"]}
         empty="لسه ما فيش بيع. دوس «تسجيل بيع» تحت لما تبيع فراخ."
         addLabel="تسجيل بيع"
         note={rows.length >= 200 ? "ظاهر آخر 200 بيع. للأقدم استخدم التقارير." : ""}
@@ -23,7 +23,7 @@ export function SalesBoard({ rows: serverRows, customers, cycles = [], cycleId, 
           id: row.id,
           name: row.customerName || "بيع نقدي",
           pending: row.pending,
-          cells: [row.customerName || "بيع نقدي", row.totalLabel, row.dateLabel, row.birdsLabel, row.remainingLabel],
+          cells: [row.customerName || "بيع نقدي", row.totalLabel, row.dateLabel, row.birdsLabel, row.weightLabel, row.remainingLabel],
           onEdit: () => actions.open({ type: "edit", row }),
           onDelete: () => actions.open({ type: "delete", row }),
         }))}

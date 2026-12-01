@@ -41,6 +41,7 @@ export default async function SalesPage() {
           birdCount: row.bird_count,
           remainingLabel: formatMoney(Number(row.total_amount) - Number(row.paid_amount)),
           weightKg: row.weight_kg,
+          weightLabel: formatNumber(row.weight_kg, 1),
           pricePerKg: row.price_per_kg,
           notes: row.notes || "",
         }))}

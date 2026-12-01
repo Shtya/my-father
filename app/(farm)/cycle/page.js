@@ -25,7 +25,7 @@ export default async function CyclesPage() {
       {previous.length ? (
         <Section title="دورات سابقة">
           {previous.map((row) => (
-            <Line key={row.cycle.id} href={`/cycle/${row.cycle.id}`} label={row.cycle.name} value={formatMoney(row.result)} hint={formatDate(row.cycle.start_date)} />
+            <Line key={row.cycle.id} href={`/cycle/${row.cycle.id}`} label={row.cycle.name} value={formatMoney(row.result)} hint={`${formatDate(row.cycle.start_date)} · اتباع ${formatNumber(row.soldWeight, 1)} كجم${row.costPerKg ? ` · تكلفة الكيلو ${formatMoney(row.costPerKg)}` : ""}`} />
           ))}
         </Section>
       ) : null}
@@ -43,8 +43,9 @@ function CycleBlock({ row }) {
       <Line label="العمر" value={`${formatNumber(row.ageDays)} يوم`} />
       <Line label="متوسط الوزن" value={row.avgWeight ? `${formatNumber(row.avgWeight, 2)} كجم` : "—"} />
       <Line label="إجمالي التكلفة" value={formatMoney(row.expenses)} />
-      <Line label="المبيعات" value={formatMoney(row.salesTotal)} />
+      <Line label="المبيعات" value={formatMoney(row.salesTotal)} hint={row.soldWeight ? `${formatNumber(row.soldWeight, 1)} كجم اتباعت` : ""} />
       <Line label="النتيجة" value={formatMoney(row.result)} />
+      <Line label="تكلفة الكيلو" value={row.costPerKg ? formatMoney(row.costPerKg) : "سجّل الوزن"} />
     </Section>
   );
 }
